@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegova Digital Clock</title>
+    <style>
+        /* 1. Background Setup */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevents scrollbars from moving triangles */
+            background-color: #f0f0f0;
+            /* Placeholder for Vegova Logo - Replace URL with actual image link */
+            background-image: url('https://www.vegova.si/wp-content/uploads/2017/10/vegova_logotip_slogan_barvni.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 40%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. Clock Styling */
+        #clock-container {
+            text-align: center;
+            z-index: 5; /* Keeps text behind the triangles but above background */
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        #time {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+        #date {
+            font-size: 1.5rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* 3. Moving Triangles */
+        .triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid rgba(0, 122, 255, 0.3); /* Vegova-style blue */
+            z-index: 10; /* Front of everything */
+            pointer-events: none; /* Allows clicking "through" them */
+            animation: move linear infinite;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(100vw, 100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock-container">
+        <div id="time">00:00:00</div>
+        <div id="date">Loading Date...</div>
+    </div>
+
+    <script>
+        // Update Clock Function
+        function updateClock() {
+            const now = new Date();
+            
+            // Time string
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').textContent = `${h}:${m}:${s}`;
+
+            // Date string
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('sl-SI', options);
+        }
+
+        // Generate Random Moving Triangles
+        function createTriangles() {
+            for (let i = 0; i < 15; i++) {
+                let tri = document.createElement('div');
+                tri.className = 'triangle';
+                
+                // Random starting positions
+                tri.style.left = Math.random() * 100 + "vw";
+                tri.style.top = Math.random() * 100 + "vh";
+                
+                // Random speed and delay
+                tri.style.animationDuration = (Math.random() * 10 + 5) + "s";
+                tri.style.animationDelay = (Math.random() * -20) + "s";
+                
+                document.body.appendChild(tri);
+            }
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+        createTriangles();
+    </script>
+</body>
+</html>
